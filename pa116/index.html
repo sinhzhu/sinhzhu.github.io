@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<title>PUB AFF 116 VOCAB</title>
+<meta name="description" content="A minimal black-and-white PUB AFF 116 vocabulary quiz: week-by-week sets, quick play, unlimited mode, and settings.">
+<style>
+/* PUB AFF 116 — ultra-barebones. Black, white, Arial. */
+
+:root{
+  --bg:#000;
+  --fg:#fff;
+  --muted:#8f8f8f;
+  --line:#333;
+}
+
+*{box-sizing:border-box}
+html{background:#000}
+body{
+  margin:0;
+  background:#000;
+  color:#fff;
+  font-family:Arial, Helvetica, sans-serif;
+  font-size:18px;
+  line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+}
+button{font:inherit;color:inherit}
+::selection{background:#fff;color:#000}
+
+.page{
+  width:min(680px, 100%);
+  margin:0 auto;
+  padding:54px 22px 70px;
+}
+
+.brand{
+  font-size:10px;
+  line-height:1.5;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+
+h1{
+  margin:8px 0 14px;
+  font-size:34px;
+  line-height:1.05;
+  letter-spacing:-.025em;
+  font-weight:700;
+}
+h1.q{
+  margin:18px 0 16px;
+  font-size:24px;
+  line-height:1.3;
+  letter-spacing:-.01em;
+}
+.term{
+  text-decoration:underline;
+  text-underline-offset:3px;
+  text-decoration-thickness:1px;
+  text-decoration-color:#666;
+}
+
+.sub{
+  margin:0 0 14px;
+  font-size:14px;
+  line-height:1.5;
+  color:#b7b7b7;
+}
+.sub b{color:#fff}
+.muted{color:var(--muted)}
+
+.menu{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:1px;
+  margin:20px 0 0;
+}
+.menu .item{
+  width:auto;
+  max-width:100%;
+}
+
+.item{
+  display:block;
+  width:100%;
+  margin:0 0 0 -6px;
+  padding:5px 6px;
+  border:0;
+  background:transparent;
+  color:#fff;
+  text-align:left;
+  font-size:19px;
+  line-height:1.35;
+  cursor:pointer;
+  text-decoration:underline;
+  text-decoration-color:#4b4b4b;
+  text-underline-offset:4px;
+}
+.item:hover,.item.is-cursor{
+  background:#fff;
+  color:#000;
+  text-decoration:none;
+  outline:none;
+}
+.item .check{
+  display:inline-block;
+  width:20px;
+  color:var(--muted);
+}
+.item.is-cursor .check{color:#000}
+.item:hover .muted,.item.is-cursor .muted{color:#000}
+
+.back{
+  display:inline-block;
+  margin:0 0 18px;
+  padding:3px 0;
+  border:0;
+  background:transparent;
+  color:#fff;
+  font-size:11px;
+  line-height:1.4;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  cursor:pointer;
+  text-decoration:underline;
+  text-decoration-color:#4b4b4b;
+  text-underline-offset:4px;
+}
+.back:hover,.back.is-cursor{
+  background:#fff;
+  color:#000;
+  text-decoration:none;
+  padding-left:6px;
+  outline:none;
+}
+
+.meta{
+  display:flex;
+  justify-content:space-between;
+  gap:10px 18px;
+  flex-wrap:wrap;
+  margin:0 0 8px;
+  font-size:10px;
+  line-height:1.5;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.meta b{color:#fff;font-weight:400}
+
+.options{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:1px;
+  margin:0 0 4px;
+}
+.opt{
+  display:flex;
+  gap:10px;
+  width:100%;
+  margin:0 0 0 -7px;
+  padding:5px 7px;
+  border:0;
+  background:transparent;
+  color:#fff;
+  text-align:left;
+  font-size:16px;
+  line-height:1.45;
+  cursor:pointer;
+}
+.opt .key{
+  flex:0 0 18px;
+  width:18px;
+  color:var(--muted);
+}
+.opt .label{min-width:0}
+.opt:hover,.opt.is-cursor{
+  background:#fff;
+  color:#000;
+  outline:none;
+}
+.opt:hover .key,.opt.is-cursor .key{color:#000}
+.opt.correct{
+  background:transparent;
+  color:#fff;
+  font-weight:700;
+}
+.opt.correct .key{color:#fff}
+.opt.correct .label::after{content:" ✓";font-weight:400}
+.opt.wrong{opacity:.35;text-decoration:line-through}
+.opt.dim{opacity:.5}
+.opt:disabled{cursor:default}
+
+.feedback{
+  margin:16px 0 0;
+  padding-top:11px;
+  border-top:1px solid var(--line);
+  font-size:14px;
+  line-height:1.5;
+}
+.feedback b{font-weight:700}
+.feedback .def{display:block;margin-top:5px;color:#d0d0d0}
+.feedback .src{
+  display:block;
+  margin-top:7px;
+  font-size:10px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.feedback .note{display:block;margin-top:6px;color:var(--muted)}
+
+.answer{
+  margin:18px 0 0;
+  font-size:16px;
+  line-height:1.5;
+}
+.answer .label{
+  margin:0 0 4px;
+  font-size:10px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.answer strong{font-size:19px;line-height:1.25}
+.answer .src{
+  margin-top:8px;
+  font-size:10px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+
+.actions{
+  display:flex;
+  align-items:flex-start;
+  gap:2px 16px;
+  flex-wrap:wrap;
+  margin:16px 0 0;
+}
+.actions .item{width:auto;margin-left:0}
+.actions + .sub{margin-top:10px}
+
+.score{
+  margin:4px 0 8px;
+  font-size:46px;
+  line-height:1;
+  font-weight:700;
+  letter-spacing:-.03em;
+}
+.score small{font-size:18px;font-weight:400;color:var(--muted)}
+
+.result-list{
+  margin:22px 0 0;
+  padding:0;
+  list-style:none;
+}
+.result-list li{
+  padding:8px 0;
+  border-top:1px solid var(--line);
+  font-size:14px;
+  line-height:1.45;
+}
+.result-list b{display:block;font-size:15px;line-height:1.25;margin-bottom:2px}
+.result-list span{color:#b9b9b9}
+
+.hint{
+  margin:28px 0 0;
+  font-size:11px;
+  line-height:1.7;
+  color:#777;
+}
+.hint b{color:#aaa;font-weight:400}
+
+@media(max-width:520px){
+  body{font-size:17px}
+  .page{padding:34px 16px 50px}
+  h1{font-size:29px}
+  h1.q{font-size:21px}
+  .item{font-size:18px}
+  .opt{font-size:15px}
+  .score{font-size:40px}
+  .hint{margin-top:22px}
+}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript>
+  <div style="padding:40px;font:16px Arial,sans-serif;color:#fff;background:#000">
+    This quiz needs JavaScript. Enable it and reload.
+  </div>
+</noscript>
+<script>window.APP_DATA = {"course":{"code":"PUB AFF 116","title":"Qualitative Methods","term":"Fall 2026","prof":"Professor Armenta","exam":"2026-12-10T15:00:00-08:00"},"weeks":[{"n":1,"title":"Ways of Knowing","sub":"Qualitative logic · ethics · photo diaries","icon":"witchhat","blurb":"How qualitative research produces knowledge—and the ethical commitments that make it legitimate. Start with the logic, then meet the principles that govern research with people.","focus":["qualitative vs. quantitative","social infrastructure","photo-diary & PhotoVoice","the anti-social century"]},{"n":2,"title":"Consent & Interviewing","sub":"Belmont Report · risk · interview craft","icon":"halo","blurb":"Consent, risk, and the craft of the interview. Learn what makes participation voluntary, what confidentiality can and cannot promise, and how a guide becomes a conversation.","focus":["respect, beneficence, justice","privacy vs. confidentiality","IRB review","rapport & probing"]},{"n":3,"title":"Interviews & Sampling","sub":"Elicitation · focus groups · sampling logic","icon":"heart","blurb":"Elicitation techniques, focus groups, transcription, and sampling logic. Build the practical toolkit for getting good talk—and for knowing who you are learning from.","focus":["photo & object elicitation","go-alongs","sampling logic","belonging & boundaries"]},{"n":4,"title":"Ethnography","sub":"Field roles · thick description · REA","icon":"bat","blurb":"Ethnography's long look and rapid ethnographic assessment's short one. Roles in the field, access, thick description, and the tools of applied research.","focus":["classic ethnography","participant observation","rapid ethnographic assessment","survival strategies"]},{"n":5,"title":"Field Notes","sub":"Observation · jottings · the researcher's gaze","icon":"crow","blurb":"Jottings become field notes; field notes become evidence. Practice the neutral gaze, bracketing, and the validation strategies that make observation trustworthy.","focus":["jottings → field notes","the researcher's gaze","triangulation & member checking","policing public space"]},{"n":6,"title":"Coding","sub":"Inductive & deductive · flexible coding","icon":"tangle","blurb":"From data to codes. Inductive and deductive passes, flexible coding's two rounds, and the difference between counting and claiming significance.","focus":["open & index coding","analytic coding","in vivo & emotion codes","memos & codebooks"]},{"n":7,"title":"Content Analysis","sub":"Artifacts · manifest & latent meaning","icon":"eyeball","blurb":"Read culture through its artifacts. Distinguish manifest from latent content, construct a sample, and analyze how issues are framed.","focus":["social artifacts","manifest vs. latent","framing & border narratives","critical discourse analysis"]},{"n":8,"title":"Research for Action","sub":"Paradigms · CBPR · CBPAR","icon":"ghost","blurb":"Research as an act of power. Compare paradigms and approaches, then see what changes when communities become co-researchers.","focus":["paradigm vs. approach","interpretive & transformative","CBPR vs. CBPAR","peer researchers"]},{"n":9,"title":"Working with Data","sub":"Analysis · memo writing · presenting quotes","icon":"cd","blurb":"Turn analysis into writing. Select cases, present quotes correctly, and make an argument that the data can actually support.","focus":["description vs. analysis","block & in-text quotes","editing with ellipses","respondent tables"]},{"n":10,"title":"Qualitative Literacy","sub":"Five indicators of excellent research","icon":"tornado","blurb":"How do we know qualitative research is good? Use the five indicators—cognitive empathy, heterogeneity, palpability, follow-up, and self-awareness.","focus":["cognitive empathy","heterogeneity","palpability","follow-up & self-awareness"]}],"terms":[{"id":"qualitative-methods","t":"Qualitative methods","d":"Research that explores experiences, meanings, and perspectives through open-ended, flexible questions; it asks how or why and treats the researcher as an instrument.","w":1,"src":"Week 1 lecture","ex":"“Can you tell me how you're feeling today?” produces a different kind of knowledge than a 1–5 happiness scale."},{"id":"quantitative-methods","t":"Quantitative methods","d":"Research that measures variables and numerical relationships, asking how much, how many, or to what extent, and testing hypotheses.","w":1,"src":"Week 1 lecture"},{"id":"social-infrastructure","t":"Social infrastructure","d":"The physical places and organizations—libraries, parks, sidewalks, community centers—that shape how people interact.","w":1,"src":"Klinenberg, Palaces for the People","ex":"Klinenberg compared Chicago neighborhoods during the 1995 heat wave; the one with lively public space fared better."},{"id":"reflexivity","t":"Reflexivity","d":"The researcher's ongoing awareness of how their presence, identity, and assumptions shape the research and its findings.","w":1,"src":"Week 1 lecture"},{"id":"researcher-as-instrument","t":"Researcher as instrument","d":"The idea that in qualitative work the researcher is the main tool of data collection and interpretation, rather than a standardized survey or device.","w":1,"src":"Week 1 lecture"},{"id":"systematic-research","t":"Systematic (qualitative research)","d":"A quality of qualitative research meaning there is a deliberate, established method for collecting and analyzing data.","w":1,"src":"Week 1 lecture"},{"id":"empirical","t":"Empirical","d":"A quality of research meaning claims are grounded in evidence gathered from the world, which readers can evaluate.","w":1,"src":"Week 1 lecture"},{"id":"field-methods","t":"Field methods","d":"Research techniques—such as interviews and ethnography—used to study people in real-world settings rather than controlled laboratories.","w":1,"src":"Week 1 lecture"},{"id":"photo-diary","t":"Photo-diary method","d":"A method in which participants take photographs and write reflections over time, usually followed by an interview about the entries.","w":1,"src":"Week 1 lecture","ex":"A type of solicited diary: photo plus narrative, typically over two weeks, then an interview."},{"id":"solicited-diary","t":"Solicited diary","d":"A diary kept at a researcher's request over a set period; it can generate qualitative or quantitative data and has moved from paper to email and apps.","w":1,"src":"Week 1 lecture"},{"id":"photovoice","t":"PhotoVoice","d":"A participatory action method in which a group uses photo-diaries to document specific concerns and take action.","w":1,"src":"Week 1 lecture"},{"id":"procedural-ethics","t":"Procedural ethics","d":"The formal rules and review processes—such as IRB approval and consent forms—that govern research.","w":1,"src":"Week 1 lecture"},{"id":"ethics-in-practice","t":"Ethics in practice","d":"The situated, everyday ethical judgments researchers make in the field, beyond what formal rules require.","w":1,"src":"Week 1 lecture"},{"id":"ways-of-knowing","t":"Ways of knowing","d":"Different methods of producing knowledge—such as a numerical scale or an open conversation—that yield different kinds of insight.","w":1,"src":"Week 1 lecture"},{"id":"flexibility-qual","t":"Flexibility (in qualitative design)","d":"The capacity to adapt questions, sampling, and design as the research unfolds, a defining feature of qualitative work.","w":1,"src":"Week 1 lecture"},{"id":"hypothesis-testing","t":"Hypothesis testing","d":"A quantitative logic in which predictions are tested against data; qualitative research typically does not formally test hypotheses.","w":1,"src":"Week 1 lecture"},{"id":"belmont-report","t":"Belmont Report","d":"The 1979 U.S. framework for human-subjects research built on three principles: respect for persons, beneficence, and justice.","w":2,"src":"The Belmont Report (1979)","ex":"Written after the Tuskegee syphilis study was exposed in 1972; it still structures IRB review."},{"id":"respect-for-persons","t":"Respect for persons","d":"The Belmont principle that people are autonomous, participation is voluntary, consent must be informed, and those with diminished autonomy need protection.","w":2,"src":"The Belmont Report (1979)"},{"id":"beneficence","t":"Beneficence","d":"The Belmont principle that research should minimize harm and maximize possible benefits.","w":2,"src":"The Belmont Report (1979)"},{"id":"justice-belmont","t":"Justice (research ethics)","d":"The Belmont principle that the benefits and burdens of research should be fairly distributed, and participants chosen for research reasons rather than convenience or vulnerability.","w":2,"src":"The Belmont Report (1979)"},{"id":"informed-consent","t":"Informed consent","d":"Agreement to participate based on capacity to understand, voluntariness free of coercion, full information about the study, and the right to withdraw at any time.","w":2,"src":"Week 2 lecture"},{"id":"written-consent","t":"Written consent","d":"A signed consent form that the researcher keeps, documenting a participant's agreement to take part.","w":2,"src":"Week 2 lecture"},{"id":"oral-consent","t":"Oral consent","d":"Verbal consent documented with a research information sheet, often used when a signature would be the only record linking a person to the study.","w":2,"src":"Week 2 lecture"},{"id":"vulnerable-populations","t":"Vulnerable populations","d":"Groups with diminished autonomy or elevated risk—such as children, prisoners, or institutionalized people—who need extra protections.","w":2,"src":"Week 2 lecture"},{"id":"irb","t":"IRB","d":"Institutional Review Board: the body that reviews proposed research for compliance with ethical and federal requirements.","w":2,"src":"Week 2 lecture"},{"id":"human-subjects-research","t":"Human-subjects research","d":"A systematic investigation using established methods to contribute to generalizable knowledge that obtains or uses identifiable private information about living people.","w":2,"src":"Week 1–2 lecture"},{"id":"minimal-risk","t":"Minimal risk","d":"Research risk no greater than what is ordinarily encountered in daily life or routine tests; most field research falls in this category.","w":2,"src":"Week 2 lecture"},{"id":"exempt-expedited-full","t":"Exempt, expedited, full board","d":"The three levels of IRB review; federal rules define what counts as exempt, and most field research is reviewed as minimal risk.","w":2,"src":"Week 2 lecture"},{"id":"types-of-risk","t":"Types of research risk","d":"The six risks researchers must weigh: economic, physical, psychological, social, legal, and loss of confidentiality.","w":2,"src":"Week 2 lecture"},{"id":"direct-benefit","t":"Direct benefit","d":"A benefit that comes from an intervention a participant would not otherwise receive.","w":2,"src":"Week 2 lecture"},{"id":"collateral-benefit","t":"Collateral benefit","d":"A benefit that arises from being a research subject even when the participant does not receive the intervention—such as a medical exam or personal gratification.","w":2,"src":"Week 2 lecture"},{"id":"aspirational-benefit","t":"Aspirational benefit","d":"The benefit of research to society at large.","w":2,"src":"Week 2 lecture"},{"id":"confidentiality","t":"Confidentiality","d":"Protecting participants' identifiable information and data from disclosure, often through masking or secure storage.","w":2,"src":"Week 2 lecture"},{"id":"anonymity","t":"Anonymity","d":"A stronger protection in which the researcher does not know, or does not collect, any information that could identify the participant.","w":2,"src":"Week 2 lecture"},{"id":"privacy","t":"Privacy","d":"Participants' willingness to allow access to themselves and their information, including how they are contacted and where research takes place.","w":2,"src":"Week 2 lecture"},{"id":"pseudonym","t":"Pseudonym","d":"A fake name assigned to a respondent and used in transcripts, notes, and writing to protect their identity.","w":2,"src":"Week 2 lecture"},{"id":"masking","t":"Masking","d":"Altering or removing identifying details—names, places, traits—so that respondents cannot be recognized.","w":2,"src":"Week 2 lecture","ex":"Goffman “masked” the young men in her Philadelphia ethnography and used composites to protect them."},{"id":"undue-influence","t":"Undue influence","d":"An incentive or pressure so strong that it compromises a person's ability to freely choose whether to participate.","w":2,"src":"Week 2 lecture"},{"id":"coercion","t":"Coercion","d":"Compelling someone to participate against their will, which undermines voluntary consent.","w":2,"src":"Week 2 lecture"},{"id":"research-definition","t":"Research (federal definition)","d":"A systematic investigation using established methods designed to develop or contribute to generalizable or academic knowledge.","w":2,"src":"Week 1 lecture"},{"id":"semi-structured-interview","t":"Semi-structured interview","d":"An interview guided by a flexible set of questions and topics, allowing follow-ups and deviations based on what the respondent says.","w":2,"src":"Week 2–3 lecture"},{"id":"structured-interview","t":"Structured interview","d":"An interview in which every respondent is asked the same predetermined questions in the same order.","w":2,"src":"Week 2–3 lecture"},{"id":"interview-guide","t":"Interview guide","d":"The researcher's prepared list of questions and topics for a semi-structured interview; it is a guide, not a script.","w":2,"src":"Week 2 lecture"},{"id":"rapport","t":"Rapport","d":"A relationship of trust and ease between researcher and participant that supports open conversation.","w":2,"src":"Week 2 lecture"},{"id":"probe","t":"Probe (follow-up question)","d":"A question or prompt that pursues a lead, clarifies an answer, or invites more detail during an interview.","w":2,"src":"Week 2 lecture"},{"id":"research-question","t":"Research question","d":"The question a study is designed to answer; it is broader than any single interview question.","w":2,"src":"Week 2 lecture"},{"id":"object-elicitation","t":"Object elicitation","d":"An interview technique in which the respondent is asked to discuss an object.","w":3,"src":"Week 3 lecture"},{"id":"photo-elicitation","t":"Photo elicitation","d":"An interview technique in which the respondent discusses a photograph, either one they took or one the researcher brought.","w":3,"src":"Week 3 lecture"},{"id":"go-along","t":"Go-along interview","d":"A mobile, place-based interview in which the researcher accompanies a participant through a meaningful environment such as a neighborhood or campus.","w":3,"src":"Week 3 lecture"},{"id":"art-based-interview","t":"Art-based interviewing","d":"An interview method that invites participants to create, select, or interpret visual or creative materials to express meaning.","w":3,"src":"Week 3 lecture"},{"id":"neighborhood-mapping","t":"Neighborhood mapping","d":"A visual method in which participants map their neighborhood or daily spaces to show perceptions, routines, and the places they frequent.","w":3,"src":"Week 3 lecture"},{"id":"focus-group","t":"Focus group","d":"A guided group discussion led by a moderator, used to explore attitudes and meanings as participants respond to and build on one another's ideas.","w":3,"src":"Week 3 lecture"},{"id":"moderator","t":"Moderator","d":"The person who facilitates a focus group, guiding discussion and managing group dynamics.","w":3,"src":"Week 3 lecture"},{"id":"transcript","t":"Transcript","d":"A written record of spoken conversation, treated as a research product; it may be full verbatim or clean verbatim.","w":3,"src":"Week 3 lecture"},{"id":"full-verbatim","t":"Full verbatim transcription","d":"Transcription that preserves every utterance, including fillers, false starts, and repetitions.","w":3,"src":"Week 3 lecture"},{"id":"clean-verbatim","t":"Clean verbatim transcription","d":"Transcription that keeps every meaningful word without changing grammar, vocabulary, or slang, while removing distracting fillers and false starts.","w":3,"src":"Week 3 lecture"},{"id":"sample","t":"Sample","d":"The subset of a population that a researcher actually studies.","w":3,"src":"Week 3 lecture"},{"id":"target-population","t":"Target population","d":"The larger group about which a researcher wants to draw conclusions.","w":3,"src":"Week 3 lecture"},{"id":"probability-sampling","t":"Probability sampling","d":"Sampling based on random selection and probability theory, which supports statistical inference.","w":3,"src":"Week 3 lecture"},{"id":"nonprobability-sampling","t":"Nonprobability sampling","d":"Sampling not based on random selection; common in qualitative fieldwork, especially with hard-to-reach populations.","w":3,"src":"Week 3 lecture"},{"id":"convenience-sampling","t":"Convenience sampling","d":"Selecting participants who are easy to reach, such as surveying people in a public space like a shopping mall.","w":3,"src":"Week 3 lecture"},{"id":"snowball-sampling","t":"Snowball sampling","d":"Recruiting through respondents' networks by asking them to refer additional similar people.","w":3,"src":"Week 3 lecture","ex":"Useful for hard-to-reach groups, but it can produce a sample that is socially clustered and not very diverse."},{"id":"purposive-sampling","t":"Purposive sampling","d":"Deliberately selecting a non-representative subset because it has the qualities or experiences the study needs.","w":3,"src":"Week 3 lecture"},{"id":"voluntary-response-bias","t":"Voluntary response bias","d":"Bias that results when a sample consists only of people who chose to volunteer.","w":3,"src":"Week 3 lecture"},{"id":"generalizability","t":"Generalizability","d":"The ability to extend findings to a broader population through statistical inference, which depends on probability sampling.","w":3,"src":"Week 3 lecture"},{"id":"transferability","t":"Transferability","d":"The context-specific usefulness of findings: readers and researchers judge whether concepts travel to another setting.","w":3,"src":"Week 3 lecture"},{"id":"positionality","t":"Positionality","d":"The researcher's stance in relation to the study's social and political context, including how beliefs, identities, and status shape what they see and how they are seen.","w":2,"src":"Week 2 lecture"},{"id":"social-location","t":"Social location","d":"A person's position within intersecting social categories and power relations.","w":2,"src":"Week 2 lecture"},{"id":"insider-outsider","t":"Insider / outsider","d":"The researcher's degree of membership in the studied group; researchers are often insiders on some dimensions and outsiders on others.","w":4,"src":"Week 4 lecture"},{"id":"gatekeeper","t":"Gatekeeper","d":"A person who controls access to a field site or population.","w":4,"src":"Week 4 lecture"},{"id":"key-informant","t":"Key informant","d":"A knowledgeable member of a setting who helps the researcher understand it and gain access.","w":4,"src":"Week 4 lecture"},{"id":"boundaries","t":"Boundaries","d":"Symbolic or moral lines people draw to mark who belongs, who is similar, and who is different; interviews can reveal them.","w":3,"src":"Jack & Black, Belonging and Boundaries"},{"id":"talk-vs-action","t":"Talk vs. action","d":"The gap between what people say in interviews and what they actually do; interview data capture accounts and framing, not direct behavior.","w":3,"src":"Week 3 lecture"},{"id":"narrative-account","t":"Narrative / account","d":"The story people tell about their experiences; interviews are especially good at capturing narratives, accounts, and framing.","w":3,"src":"Week 3 lecture"},{"id":"ethnography","t":"Ethnography","d":"A qualitative method that studies people in their natural environments over time, combining immersion, observation, and interpretation.","w":4,"src":"Week 4 lecture"},{"id":"classic-ethnography","t":"Classic ethnography","d":"Long-term, in-depth observation of social practices, culture, and behavior in everyday life.","w":4,"src":"Week 4 lecture"},{"id":"rapid-ethnographic-assessment","t":"Rapid ethnographic assessment (REA)","d":"An applied, time-bounded approach that uses ethnographic tools to understand a setting, population, process, or problem quickly.","w":4,"src":"Taplin, Scheld & Low","ex":"The Independence National Historical Park study used six techniques over 36 days and consulted 135 people."},{"id":"applied-research","t":"Applied research","d":"Research designed to solve a real-world problem or inform a decision, often for an agency or organization.","w":4,"src":"Week 4 lecture"},{"id":"participant-observation","t":"Participant observation","d":"Taking part in the activities of a group while observing them, in order to gain an insider's perspective.","w":4,"src":"Week 4 lecture"},{"id":"jottings","t":"Jottings","d":"Brief notes jotted during observation to serve as memory aids for writing fuller field notes later.","w":4,"src":"Week 4–5 lecture"},{"id":"field-notes","t":"Field notes","d":"Expanded, typed accounts of observation written soon after, in full sentences, with concrete detail about what people said and did.","w":4,"src":"Week 4–5 lecture"},{"id":"descriptive-notes","t":"Descriptive notes","d":"Field notes that record what happened—actions, dialogue, and sensory detail—without judgment.","w":4,"src":"Week 4 lecture"},{"id":"reflective-notes","t":"Reflective notes","d":"Notes recording the researcher's own reactions, assumptions, and role in shaping what was observed.","w":4,"src":"Week 4 lecture"},{"id":"thick-description","t":"Thick description","d":"Description that includes cultural context and subjective meaning, not just surface behavior, built through immersion and repeated visits.","w":4,"src":"Week 4–5 lecture","ex":"“The waiter wiped the same table three times. [Staff say wiping signals it's time to buy something or leave.]”"},{"id":"thin-description","t":"Thin description","d":"A bare record of observable behavior without the context or meaning participants attach to it.","w":4,"src":"Week 4 lecture"},{"id":"frontstage-backstage","t":"Frontstage / backstage","d":"Goffman's distinction between the public performance people give and the more private reality behind it, which ethnography can reveal.","w":5,"src":"Week 5 lecture"},{"id":"researcher-gaze","t":"Researcher's gaze","d":"The observant, neutral, and non-judgmental stance a field researcher tries to maintain.","w":4,"src":"Week 4–5 lecture"},{"id":"bracketing","t":"Bracketing","d":"Making one's assumptions explicit and setting them aside—often in brackets—while observing and analyzing.","w":5,"src":"Week 5 lecture"},{"id":"immersion","t":"Immersion","d":"Deep, sustained involvement in a field site that lets a researcher understand life there from the inside.","w":4,"src":"Week 4 lecture"},{"id":"transect-walk","t":"Transect walk","d":"A structured, participatory walk along a deliberate route through a community or project area, used to understand the built environment.","w":4,"src":"Week 4 lecture"},{"id":"behavior-mapping","t":"Behavior mapping","d":"A structured technique that records where and when behaviors and activities occur by mapping them at scheduled times.","w":4,"src":"Week 4 lecture"},{"id":"systematic-social-observation","t":"Systematic social observation","d":"A structured, often quantitative method for recording behavior in places; observation-based research is not automatically qualitative.","w":5,"src":"Week 5 lecture"},{"id":"triangulation","t":"Methodological triangulation","d":"Using more than one method to answer the same question so that the strengths of different methods compensate for their limits.","w":5,"src":"Week 4–5 lecture"},{"id":"data-triangulation","t":"Data triangulation","d":"Using multiple data sources or perspectives to examine the same phenomenon.","w":5,"src":"Week 5 lecture"},{"id":"iteration","t":"Iteration","d":"A cycle in which analysis begins during data collection and the research team adjusts its approach as findings emerge.","w":5,"src":"Week 4–5 lecture"},{"id":"saturation","t":"Data saturation","d":"The point at which collecting more data stops producing new insights or patterns.","w":5,"src":"Week 5 lecture"},{"id":"member-checking","t":"Member checking","d":"Sharing interpretations or findings with participants so they can review, confirm, clarify, or dispute how they are represented.","w":5,"src":"Week 5 lecture","ex":"Common in critical, feminist, and participatory work—but it creates a tension between ethical practice and censorship."},{"id":"digital-ethnography","t":"Digital ethnography","d":"Ethnography focused on online communities, forums, and digital subcultures and their connection to everyday life; also called netnography.","w":5,"src":"Week 5 lecture"},{"id":"multi-sited-ethnography","t":"Multi-sited ethnography","d":"Ethnography that follows a single cultural phenomenon across multiple physical or global locations over time.","w":5,"src":"Week 5 lecture"},{"id":"autoethnography","t":"Autoethnography","d":"Ethnography in which the researcher's own deeply personal lived experience is the primary data.","w":5,"src":"Week 5 lecture"},{"id":"hidden-obvious","t":"The hidden obvious","d":"The taken-for-granted routines, assumptions, and meanings so familiar to participants that they go unnoticed; ethnography makes them visible.","w":5,"src":"Week 5–6 lecture"},{"id":"field-site","t":"Field site","d":"The physical or online setting where fieldwork takes place and observation is conducted.","w":5,"src":"Week 4–5 lecture"},{"id":"access","t":"Access","d":"The researcher's ability to enter, stay in, and observe a field site, usually negotiated with gatekeepers and key members.","w":5,"src":"Week 4–5 lecture"},{"id":"reactivity","t":"Reactivity (observer effect)","d":"The way people may change their behavior because they know they are being observed.","w":5,"src":"Week 5 lecture"},{"id":"setting-the-scene","t":"Setting the scene","d":"Opening field notes with concrete imagery that establishes the setting before moving into action and dialogue.","w":5,"src":"Week 5 lecture"},{"id":"coding","t":"Coding","d":"The analytic process of labeling and categorizing qualitative data; a code may be a word, phrase, or short label.","w":6,"src":"Week 6 lecture"},{"id":"code","t":"Code","d":"A word, phrase, or label attached to a segment of data to mark its meaning or relevance.","w":6,"src":"Week 6 lecture"},{"id":"deductive-coding","t":"Deductive coding","d":"Coding with categories decided in advance, usually from theory or prior research.","w":6,"src":"Week 6 lecture"},{"id":"inductive-coding","t":"Inductive coding","d":"Coding in which themes emerge from the data and are refined into categories.","w":6,"src":"Week 6 lecture"},{"id":"open-coding","t":"Open / exploratory coding","d":"An exploratory first pass that labels whatever seems relevant in the data without a fixed coding scheme.","w":6,"src":"Week 6 lecture"},{"id":"index-coding","t":"Index coding","d":"A first-round coding pass that marks where topics are located in the data; the first round of flexible coding.","w":6,"src":"Deterding & Waters, Flexible Coding"},{"id":"analytic-coding","t":"Analytic coding","d":"A second-round coding pass focused on what the data mean and how they answer the research question.","w":6,"src":"Deterding & Waters, Flexible Coding"},{"id":"selective-coding","t":"Selective coding","d":"Coding that narrows in on a core category or set of codes relevant to the emerging argument.","w":6,"src":"Week 6 lecture"},{"id":"in-vivo-coding","t":"In vivo coding","d":"Coding that uses participants' own words or phrases as the code labels.","w":6,"src":"Week 6 lecture","ex":"“I'm on the run” can become a code in its own right rather than being translated into researcher language."},{"id":"emotion-coding","t":"Emotion coding","d":"Coding that labels feelings and emotional expressions in the data.","w":6,"src":"Week 6 lecture"},{"id":"process-coding","t":"Process coding","d":"Coding that labels actions, processes, and change over time, often using gerunds.","w":6,"src":"Week 6 lecture"},{"id":"flexible-coding","t":"Flexible coding","d":"Deterding and Waters's two-round approach—index coding, then analytic coding—supported by spreadsheets and memos.","w":6,"src":"Deterding & Waters","ex":"Round 1 asks where the data is located; round 2 asks what the data mean."},{"id":"grounded-theory","t":"Grounded theory","d":"An approach in which theory is built up from the data rather than imposed on it in advance.","w":6,"src":"Week 6 lecture"},{"id":"codebook","t":"Codebook","d":"An organized list of codes with definitions and examples that guides consistent coding.","w":6,"src":"Week 6 lecture"},{"id":"memo","t":"Memo","d":"A written analytic note about emerging themes, codes, or respondents that advances interpretation.","w":6,"src":"Week 6–8 lecture"},{"id":"theme","t":"Theme","d":"A patterned meaning or idea that recurs across data and helps answer the research question.","w":6,"src":"Week 6 lecture"},{"id":"category","t":"Category","d":"A grouping of related codes that represents a broader concept.","w":6,"src":"Week 6 lecture"},{"id":"statistical-significance","t":"Statistical significance","d":"A quantitative criterion that findings are unlikely to occur by chance; it does not by itself make qualitative findings important.","w":6,"src":"Week 6 lecture"},{"id":"counting-qual","t":"Counting in qualitative research","d":"Tallying qualitative data; course guidance says to treat it with skepticism and use it cautiously because the researcher decides what is meaningful.","w":6,"src":"Week 6 lecture"},{"id":"content-analysis","t":"Content analysis","d":"The systematic coding and interpretation of social artifacts—text, images, audio—to understand meaning, framing, or portrayal.","w":7,"src":"Week 7 lecture"},{"id":"social-artifact","t":"Social artifact","d":"A human-made cultural product such as a magazine, TV show, photograph, tweet, or song lyric.","w":7,"src":"Week 7 lecture"},{"id":"manifest-content","t":"Manifest content","d":"The visible, literal, easily observable content of an artifact.","w":7,"src":"Week 7 lecture","ex":"A magazine cover shows a border fence and a crowd; that is the manifest content."},{"id":"latent-content","t":"Latent content","d":"The deeper, underlying meaning of content, which requires interpretation.","w":7,"src":"Week 7 lecture","ex":"The same cover may frame migrants as a threat; that meaning is latent."},{"id":"framing","t":"Framing","d":"The way an issue or group is constructed and presented, which shapes how audiences understand it.","w":7,"src":"Jones, Border Wars"},{"id":"unit-of-analysis","t":"Unit of analysis","d":"The specific element compared across artifacts, such as a lyric line, image, headline, or episode.","w":7,"src":"Week 7 lecture"},{"id":"critical-discourse-analysis","t":"Critical discourse analysis","d":"An interpretive analysis of texts rooted in critical social theory, focused on power, hegemony, and the consequences of discourse.","w":7,"src":"Week 7 lecture"},{"id":"hegemony","t":"Hegemony","d":"The process by which a dominant worldview comes to seem natural or common sense.","w":7,"src":"Week 7 lecture"},{"id":"discourse","t":"Discourse","d":"Language and representational practices that construct meaning and power relations.","w":7,"src":"Week 7 lecture"},{"id":"quantitative-content-analysis","t":"Quantitative content analysis","d":"Content analysis that counts manifest features across artifacts and reports frequencies.","w":7,"src":"Week 7 lecture"},{"id":"qualitative-content-analysis","t":"Qualitative content analysis","d":"Interpretive content analysis focused on meaning, framing, and latent content.","w":7,"src":"Week 7 lecture"},{"id":"artifact-sample","t":"Artifact sample","d":"The set of artifacts selected for content analysis, along with the rationale for selecting them.","w":7,"src":"Week 7 lecture"},{"id":"research-paradigm","t":"Research paradigm","d":"A set of linked assumptions about the nature of reality, how it can be known, which methods fit, and whose interests research serves.","w":8,"src":"Week 8 lecture"},{"id":"postpositivism","t":"Post-positivism","d":"A paradigm holding that reality exists but is known imperfectly, with objectivity and hypothesis testing as goals.","w":8,"src":"Week 8 lecture"},{"id":"interpretivism","t":"Interpretivism","d":"A paradigm holding that reality is socially constructed and that research should seek deep understanding of meanings.","w":8,"src":"Week 8 lecture"},{"id":"transformative-paradigm","t":"Transformative paradigm","d":"A paradigm holding that reality is shaped by power and that research should challenge inequality and advance social change.","w":8,"src":"Week 8 lecture"},{"id":"pragmatism","t":"Pragmatism","d":"A paradigm that avoids debates about the nature of reality and aims to answer practical questions with whatever methods fit.","w":8,"src":"Week 8 lecture"},{"id":"research-approach","t":"Research approach","d":"The overall way a study is organized and conducted, including who sets the question and what the research is for.","w":8,"src":"Week 8 lecture"},{"id":"traditional-research","t":"Traditional research","d":"A researcher-driven approach with standard procedures, IRB compliance, and academic publication as the main output.","w":8,"src":"Week 8 lecture"},{"id":"community-based-research","t":"Community-based research","d":"Research in or with a community where members participate to some degree, but researchers still drive the work.","w":8,"src":"Week 2 lecture"},{"id":"cbpr","t":"CBPR","d":"Community-based participatory research: community members and researchers are equal partners at every stage, from questions through analysis and results.","w":8,"src":"Week 2 lecture"},{"id":"cbpar","t":"CBPAR","d":"Community-based participatory action research: like CBPR but more emancipatory, combining research with action for social change.","w":8,"src":"Week 2 lecture"},{"id":"par","t":"Participatory action research","d":"An umbrella term for research in which community members participate in producing knowledge and action; the course's CBPAR is an emancipatory version.","w":8,"src":"Week 8 lecture"},{"id":"peer-researchers","t":"Peer researchers","d":"Community members trained to conduct research with their own peers.","w":8,"src":"SF Coalition on Homelessness","ex":"The Coalition on Homelessness trained unhoused peer researchers to survey and interview unhoused residents."},{"id":"emancipatory-research","t":"Emancipatory research","d":"Research that aims to empower communities and challenge the structures that disadvantage them.","w":8,"src":"Week 8 lecture"},{"id":"capacity-building","t":"Capacity building","d":"The skills, knowledge, and resources a community gains through participating in research.","w":8,"src":"Week 2 lecture"},{"id":"mixed-methods","t":"Mixed methods","d":"Research that combines qualitative and quantitative data or techniques.","w":8,"src":"Week 8 lecture"},{"id":"analysis","t":"Analysis (qualitative)","d":"Describing data and moving beyond description to deeper truths, comparisons, and arguments.","w":9,"src":"Week 8 lecture"},{"id":"data-doesnt-speak","t":"Data doesn't speak for itself","d":"The principle that researchers must interpret data and build arguments; meaning is not self-evident in a transcript.","w":9,"src":"Week 8 lecture"},{"id":"comparison","t":"Comparison","d":"Selecting respondents and data to compare similarities and differences rather than sampling randomly.","w":9,"src":"Week 8 lecture"},{"id":"block-quote","t":"Block quote","d":"A long quotation (roughly 35–40+ words) set off as an indented, single-spaced block without quotation marks and introduced by a colon.","w":9,"src":"Week 8 lecture"},{"id":"in-text-quote","t":"In-text quote","d":"A shorter quotation, under about 35 words, woven into a paragraph with quotation marks.","w":9,"src":"Week 8 lecture"},{"id":"ellipsis-editing","t":"Ellipsis editing","d":"Using three dots for omitted words at the start of a quote and four at the end, without adding words.","w":9,"src":"Week 8 lecture"},{"id":"respondent-table","t":"Respondent characteristics table","d":"A table summarizing the characteristics of the people in a qualitative sample.","w":9,"src":"Week 8 lecture"},{"id":"quote-introduction","t":"Quote introduction","d":"Providing context about who is speaking and why before presenting a quotation.","w":9,"src":"Week 8 lecture"},{"id":"transcript-editing","t":"Editing qualitative data","d":"Selectively omitting words with ellipses while preserving the respondent's voice; you may delete words but not add them.","w":9,"src":"Week 8 lecture"},{"id":"presentation-of-data","t":"Presenting qualitative data","d":"The conventions for displaying evidence, chiefly block quotes for longer passages and in-text quotes for shorter ones.","w":9,"src":"Week 8 lecture"},{"id":"qualitative-literacy","t":"Qualitative literacy","d":"Small and Calarco's framework for judging qualitative research by cognitive empathy, heterogeneity, palpability, follow-up, and self-awareness.","w":10,"src":"Small & Calarco","ex":"The five indicators are the course's checklist for asking whether a study is any good."},{"id":"cognitive-empathy","t":"Cognitive empathy","d":"The extent to which research reveals how respondents understand themselves and their world.","w":10,"src":"Small & Calarco"},{"id":"heterogeneity","t":"Heterogeneity","d":"The extent to which research represents diverse experiences, views, and motivations within the group studied.","w":10,"src":"Small & Calarco"},{"id":"palpability","t":"Palpability","d":"The use of concrete, vivid evidence—specifics rather than abstractions—that lets readers evaluate the argument.","w":10,"src":"Small & Calarco"},{"id":"follow-up","t":"Follow-up","d":"One of Small and Calarco's five indicators: the extent to which researchers pursued unexpected leads and questions that arose during data collection.","w":10,"src":"Small & Calarco"},{"id":"self-awareness","t":"Self-awareness","d":"One of Small and Calarco's five indicators: demonstrated awareness of how the researcher's identity and position shaped access, disclosure, and interpretation.","w":10,"src":"Small & Calarco"},{"id":"outgroup-homogeneity-bias","t":"Outgroup homogeneity bias","d":"The tendency to see members of an outgroup as more alike than they really are.","w":10,"src":"Small & Calarco; Week 5 lecture"},{"id":"negative-case","t":"Negative case","d":"Evidence that contradicts or complicates the emerging argument, which strong qualitative work engages rather than ignores.","w":10,"src":"Qualitative literacy"},{"id":"evidence","t":"Evidence","d":"Data excerpts used to support an interpretation, presented so that readers can evaluate the claim.","w":10,"src":"Qualitative literacy"},{"id":"interpretation","t":"Interpretation","d":"The researcher's account of what data mean and why, which readers can assess against the evidence.","w":10,"src":"Qualitative literacy"},{"id":"representativeness-qual","t":"Representativeness (qualitative)","d":"Whether the range of cases captures the diversity of a setting, rather than statistical representativeness of a population.","w":10,"src":"Qualitative literacy"},{"id":"anti-social-century","t":"Anti-social century","d":"The argument that Americans have become more isolated and less socially connected, weakening community life and the shared places that sustain it.","w":1,"src":"Assigned video · Week 1"},{"id":"survival-strategies","t":"Survival strategies","d":"The everyday practices informal workers use to make a living and avoid enforcement—such as fruit vendors' mobility, networks, and careful use of public space.","w":4,"src":"Rosales, Los Angeles Fruit Vendors"},{"id":"rabble-management","t":"Rabble management","d":"Stuart's term for a policing style that manages homeless people by moving them along and containing them in marginal space rather than addressing housing need.","w":5,"src":"Stuart, From Rabble to Recovery Management"},{"id":"recovery-management","t":"Recovery management","d":"A governance approach that frames homelessness through treatment and reintegration while still regulating who may remain in public space.","w":5,"src":"Stuart, From Rabble to Recovery Management"},{"id":"on-the-run","t":"On the run","d":"Goffman's phrase for young men in overpoliced neighborhoods who avoid police and public space because entire blocks are criminalized.","w":5,"src":"Goffman, On the Run"},{"id":"criminalization","t":"Criminalization","d":"The process by which policing and policy turn ordinary poverty or group membership into a criminal problem.","w":5,"src":"Stuart; Goffman"},{"id":"border-wars","t":"Border wars","d":"Reece Jones's analysis of how television narratives and images construct the US–Mexico border as a site of threat, invasion, and national defense.","w":7,"src":"Jones, Border Wars"},{"id":"social-isolation","t":"Social isolation","d":"A lack of meaningful social connection and contact, which can harm health and weaken community life.","w":1,"src":"Klinenberg, Palaces for the People"},{"id":"belonging","t":"Belonging","d":"The sense of being accepted as a full member of a community or institution, often negotiated against boundaries of who fits.","w":3,"src":"Jack & Black, Belonging and Boundaries"},{"id":"boundary-work","t":"Boundary work","d":"The practices people use to draw, maintain, or challenge distinctions between insiders and outsiders.","w":3,"src":"Jack & Black, Belonging and Boundaries"},{"id":"informal-economy","t":"Informal economy","d":"Economic activity that takes place outside formal employment, regulation, and legal protections—such as street vending.","w":4,"src":"Rosales, Los Angeles Fruit Vendors"},{"id":"over-policing","t":"Over-policing","d":"Heavy police presence and surveillance that shapes daily life and turns ordinary neighborhood behavior into a target for enforcement.","w":5,"src":"Stuart; Goffman"}]};</script>
+<script>
+(function () {
+"use strict";
+
+const DATA = window.APP_DATA;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const shuffle = (a) => {
+  const r = a.slice();
+  for (let i = r.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [r[i], r[j]] = [r[j], r[i]];
+  }
+  return r;
+};
+const pad2 = (n) => String(n).padStart(2, "0");
+const weekOf = (n) => DATA.weeks.find((w) => w.n === n) || DATA.weeks[0];
+
+const KEY = "pa116.bare.v1";
+function loadStore() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(KEY));
+    return { style: raw && raw.style === "recall" ? "recall" : "mc" };
+  } catch (e) {
+    return { style: "mc" };
+  }
+}
+let store = loadStore();
+function saveStore() {
+  try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {}
+}
+
+const S = {
+  view: "home",
+  style: store.style,
+  mode: null,
+  week: null,
+  queue: [], total: 0, selected: -1, locked: false, answers: [],
+  doneCount: 0, againCount: 0, revealed: false, doneTerms: [],
+  unlimited: false,
+  uBase: [], uQueue: [], uCycle: 1, uDone: 0, uWrong: 0, uLastOk: true,
+  lastStart: null,
+  result: null,
+  cursor: 0
+};
+
+function makeQuestion(term, i) {
+  const dir = i % 2 === 0 ? "term2def" : "def2term";
+  let others = shuffle(DATA.terms.filter((t) => t.id !== term.id && t.w === term.w)).slice(0, 3);
+  if (others.length < 3) {
+    const rest = shuffle(DATA.terms.filter((t) => t.id !== term.id && !others.some((o) => o.id === t.id)));
+    others = others.concat(rest.slice(0, 3 - others.length));
+  }
+  const opts = shuffle([term, ...others]);
+  return { term, dir, opts, correct: opts.findIndex((o) => o.id === term.id) };
+}
+
+function resetRun() {
+  S.selected = -1;
+  S.locked = false;
+  S.answers = [];
+  S.doneCount = 0;
+  S.againCount = 0;
+  S.revealed = false;
+  S.doneTerms = [];
+  S.result = null;
+}
+
+function startFinite(mode, pool, count, week) {
+  S.style = store.style;
+  S.mode = mode;
+  S.week = week || null;
+  S.unlimited = false;
+  S.queue = [];
+  S.uBase = []; S.uQueue = [];
+  S.total = Math.min(count, pool.length);
+  S.queue = shuffle(pool).slice(0, S.total).map((t, i) => makeQuestion(t, i));
+  resetRun();
+  S.lastStart = mode === "week" ? { kind: "week", week } : { kind: "quick" };
+  S.view = "quiz";
+  render();
+}
+function startWeek(n) { startFinite("week", DATA.terms.filter((t) => t.w === n), 10, n); }
+function startQuick() { startFinite("quick", DATA.terms, 15, null); }
+
+function startUnlimited() {
+  S.style = store.style;
+  S.mode = "unlimited";
+  S.week = null;
+  S.unlimited = true;
+  S.queue = [];
+  S.uBase = shuffle(DATA.terms).map((t, i) => {
+    const q = makeQuestion(t, i);
+    q.base = true;
+    return q;
+  });
+  S.uQueue = S.uBase.slice();
+  S.uCycle = 1;
+  S.uDone = 0;
+  S.uWrong = 0;
+  S.uLastOk = true;
+  S.total = DATA.terms.length;
+  resetRun();
+  S.lastStart = { kind: "unlimited" };
+  S.view = "quiz";
+  render();
+}
+
+function current() { return S.unlimited ? S.uQueue[0] : S.queue[0]; }
+
+function loadCycle() {
+  S.uQueue = S.uBase.slice();
+  S.uCycle++;
+  S.uDone = 0;
+}
+function scheduleRepeat(q) {
+  const copy = Object.assign({}, q, { base: false, repeat: true });
+  const n = S.uQueue.length;
+  if (!n) { S.uQueue.push(copy); return; }
+  const max = Math.min(9, n);
+  const idx = 1 + Math.floor(Math.random() * max);
+  S.uQueue.splice(Math.min(idx, S.uQueue.length), 0, copy);
+}
+function advanceUnlimited(ok) {
+  const q = S.uQueue.shift();
+  if (!q) { loadCycle(); S.locked = false; S.revealed = false; render(); return; }
+  if (q.base) S.uDone++;
+  if (!ok) { S.uWrong++; scheduleRepeat(q); }
+  if (!S.uQueue.length) loadCycle();
+  S.selected = -1;
+  S.locked = false;
+  S.revealed = false;
+  render();
+}
+
+function choose(i) {
+  if (S.view !== "quiz" || S.style === "recall" || S.locked) return;
+  const q = current();
+  if (!q || i < 0 || i >= q.opts.length) return;
+  S.selected = i;
+  S.locked = true;
+  const ok = i === q.correct;
+  S.uLastOk = ok;
+  if (!S.unlimited) S.answers.push({ q, ok });
+  render();
+}
+
+function nextQuestion() {
+  if (!S.locked) return;
+  if (S.unlimited) { advanceUnlimited(S.uLastOk); return; }
+  S.queue.shift();
+  if (!S.queue.length) { finishMC(); return; }
+  S.selected = -1;
+  S.locked = false;
+  render();
+}
+
+function finishMC() {
+  const score = S.answers.filter((a) => a.ok).length;
+  S.result = {
+    type: "mc", score, total: S.total,
+    pct: S.total ? Math.round((score / S.total) * 100) : 0,
+    missed: S.answers.filter((a) => !a.ok).map((a) => a.q.term),
+    mode: S.mode, week: S.week
+  };
+  S.view = "results";
+  render();
+}
+
+function revealRecall() {
+  if (S.view !== "quiz" || S.style !== "recall" || S.revealed) return;
+  S.revealed = true;
+  render();
+}
+function againRecall() {
+  if (S.view !== "quiz" || S.style !== "recall" || !S.revealed) return;
+  S.againCount++;
+  S.revealed = false;
+  if (S.unlimited) { advanceUnlimited(false); return; }
+  S.queue.push(S.queue.shift());
+  S.selected = -1;
+  render();
+}
+function doneRecall() {
+  if (S.view !== "quiz" || S.style !== "recall" || !S.revealed) return;
+  const q = current();
+  if (!q) return;
+  S.revealed = false;
+  if (S.unlimited) { advanceUnlimited(true); return; }
+  S.doneCount++;
+  S.doneTerms.push(q.term);
+  S.queue.shift();
+  if (!S.queue.length) { finishRecall(); return; }
+  render();
+}
+function finishRecall() {
+  S.result = {
+    type: "recall", done: S.doneCount, total: S.total,
+    again: S.againCount, doneTerms: S.doneTerms.slice(),
+    mode: S.mode, week: S.week
+  };
+  S.view = "results";
+  render();
+}
+
+function retry() {
+  const l = S.lastStart;
+  if (!l) { goHome(); return; }
+  if (l.kind === "week") startWeek(l.week);
+  else if (l.kind === "quick") startQuick();
+  else startUnlimited();
+}
+
+function goHome() {
+  S.view = "home";
+  S.unlimited = false;
+  S.queue = []; S.uQueue = []; S.result = null;
+  S.revealed = false; S.locked = false;
+  render();
+}
+function goWeeks() {
+  S.view = "weeks";
+  S.unlimited = false;
+  S.result = null;
+  S.queue = []; S.uQueue = [];
+  render();
+}
+function back() {
+  if (S.view === "home") return;
+  if (S.view === "quiz" || S.view === "results") {
+    if (S.mode === "week") { goWeeks(); return; }
+    goHome(); return;
+  }
+  goHome();
+}
+
+/* ---------------- HTML ---------------- */
+function backHTML() {
+  return `<button class="back" data-action="back">← Back</button>`;
+}
+function hintHTML(text) {
+  return `<p class="hint">${text}</p>`;
+}
+function styleLabel() { return store.style === "recall" ? "Recall" : "Multiple choice"; }
+
+function homeHTML() {
+  return `
+  <div class="page">
+    <h1>PUB AFF 116 VOCAB</h1>
+    <nav class="menu">
+      <button class="item" data-action="weeks" data-default>Week by Week Sets</button>
+      <button class="item" data-action="quick">Quick Play</button>
+      <button class="item" data-action="unlimited">Unlimited</button>
+      <button class="item" data-action="settings">Settings</button>
+    </nav>
+    ${hintHTML(`<b>↑ ↓</b> move · <b>Enter</b> select · <b>Esc</b> back`)}
+  </div>`;
+}
+
+function weeksHTML() {
+  return `
+  <div class="page">
+    ${backHTML()}
+    <div class="brand">Week by Week Sets</div>
+    <h1>Choose a week</h1>
+    <div class="menu">
+      ${DATA.weeks.map((w, i) => `
+        <button class="item" data-action="week" data-value="${w.n}" ${i === 0 ? "data-default" : ""}>Week ${w.n} · ${esc(w.title)}</button>`).join("")}
+    </div>
+    ${hintHTML(`<b>↑ ↓</b> move · <b>Enter</b> start · <b>Esc</b> back`)}
+  </div>`;
+}
+
+function settingsHTML() {
+  const mc = store.style === "mc";
+  return `
+  <div class="page">
+    ${backHTML()}
+    <div class="brand">Settings</div>
+    <h1>Answer style</h1>
+    <div class="menu">
+      <button class="item" data-action="style" data-value="mc" ${mc ? "data-default" : ""}>Multiple choice <span class="muted">${mc ? "· on" : ""}</span></button>
+      <button class="item" data-action="style" data-value="recall" ${!mc ? "data-default" : ""}>Recall <span class="muted">${!mc ? "· on" : ""}</span></button>
+    </div>
+    ${hintHTML(`<b>↑ ↓</b> move · <b>Enter</b> choose · <b>Esc</b> back`)}
+  </div>`;
+}
+
+function promptHTML(q) {
+  return q.dir === "term2def"
+    ? `What does <span class="term">“${esc(q.term.t)}”</span> mean?`
+    : `Which term means <span class="term">“${esc(q.term.d)}”</span>?`;
+}
+function contextLabel() {
+  if (S.unlimited) return `Unlimited · Cycle ${S.uCycle}`;
+  if (S.mode === "quick") return "Quick Play";
+  const w = weekOf(S.week);
+  return `Week ${w.n} · ${w.title}`;
+}
+function progressLabel(q) {
+  if (S.unlimited) {
+    return `${S.uDone}/${DATA.terms.length}${q.repeat ? " · repeat" : ""} · missed ${S.uWrong}`;
+  }
+  if (S.style === "recall") {
+    return `Done ${S.doneCount}/${S.total} · Again ${S.againCount}`;
+  }
+  return `Question ${S.total - S.queue.length + 1}/${S.total}`;
+}
+
+function quizHTML(q) {
+  const dirLabel = q.dir === "term2def" ? "Term → meaning" : "Meaning → term";
+  let hint;
+  if (S.style === "recall") {
+    hint = S.revealed
+      ? `<b>← →</b> choose · <b>Enter</b> select · <b>Esc</b> back`
+      : `<b>Enter</b> reveal · <b>Esc</b> back`;
+  } else {
+    hint = S.locked
+      ? `<b>Enter</b> next · <b>Esc</b> back`
+      : `<b>1–4</b> answer · <b>↑ ↓</b> move · <b>Enter</b> select · <b>Esc</b> back`;
+  }
+  return `
+  <div class="page">
+    ${backHTML()}
+    <div class="meta">
+      <span>${dirLabel}</span>
+      <span>${esc(contextLabel())}</span>
+      <span>${esc(progressLabel(q))}</span>
+    </div>
+    ${S.style === "recall" ? recallBody(q) : mcBody(q)}
+    ${hintHTML(hint)}
+  </div>`;
+}
+
+function mcBody(q) {
+  const opts = q.opts.map((o, i) => {
+    const label = q.dir === "term2def" ? o.d : o.t;
+    let cls = "opt";
+    if (S.locked) {
+      if (i === q.correct) cls += " correct";
+      else if (i === S.selected) cls += " wrong";
+      else cls += " dim";
+    }
+    return `<button class="${cls}" data-action="choose" data-value="${i}" ${S.locked ? "disabled" : ""} ${!S.locked && i === 0 ? "data-default" : ""}>
+      <span class="key">${i + 1}</span><span class="label">${esc(label)}</span>
+    </button>`;
+  }).join("");
+  let feedback = "";
+  if (S.locked) {
+    const ok = S.selected === q.correct;
+    const picked = q.opts[S.selected];
+    const chosen = picked ? (q.dir === "term2def" ? picked.d : picked.t) : "";
+    feedback = `
+      <div class="feedback" aria-live="polite">
+        <b>${ok ? "Correct." : "Wrong."}</b>${ok ? "" : ` You chose “${esc(chosen)}”.`}
+        <span class="def"><b>${esc(q.term.t)}</b> — ${esc(q.term.d)}</span>
+        <span class="src">${esc(q.term.src)}</span>
+        ${!ok && S.unlimited ? `<span class="note">This term returns within ten questions.</span>` : ""}
+      </div>
+      <div class="actions"><button class="item" data-action="next" data-default>Next →</button></div>`;
+  }
+  return `
+    <h1 class="q">${promptHTML(q)}</h1>
+    <div class="options">${opts}</div>
+    ${feedback}`;
+}
+
+function recallBody(q) {
+  if (!S.revealed) {
+    return `
+      <h1 class="q">${promptHTML(q)}</h1>
+      <div class="actions"><button class="item" data-action="reveal" data-default>Show answer →</button></div>`;
+  }
+  return `
+    <h1 class="q">${promptHTML(q)}</h1>
+    <div class="answer" aria-live="polite">
+      <div class="label">Answer · ${esc(q.term.src)}</div>
+      <strong>${esc(q.term.t)}</strong>
+      <p>${esc(q.term.d)}</p>
+    </div>
+    <div class="actions">
+      <button class="item" data-action="again" data-default>Again</button>
+      <button class="item" data-action="done">Done</button>
+    </div>
+    <p class="sub">${S.unlimited ? "Again returns this term within ten questions. Done clears this pass." : "Again brings this card back later. Done retires it."}</p>`;
+}
+
+function resultContext(r) {
+  if (r.mode === "week") {
+    const w = weekOf(r.week);
+    return `Week ${w.n} · ${w.title}`;
+  }
+  if (r.mode === "quick") return "Quick Play";
+  return "Unlimited";
+}
+
+function resultsHTML() {
+  const r = S.result;
+  if (!r) return homeHTML();
+  if (r.type === "recall") {
+    return `
+    <div class="page">
+      ${backHTML()}
+      <div class="brand">Result · ${esc(resultContext(r))}</div>
+      <h1>Recall complete</h1>
+      <div class="score">${r.done}<small>/${r.total}</small></div>
+      <p class="sub">${r.again ? `Again was used ${r.again} time${r.again === 1 ? "" : "s"}.` : "Nothing went back."}</p>
+      <ul class="result-list">
+        ${r.doneTerms.map((t) => `<li><b>${esc(t.t)}</b><span>${esc(t.d)}</span></li>`).join("")}
+      </ul>
+      <div class="actions">
+        <button class="item" data-action="retry" data-default>Retry</button>
+        <button class="item" data-action="home">Home</button>
+      </div>
+      ${hintHTML(`<b>Enter</b> select · <b>Esc</b> back`)}
+    </div>`;
+  }
+  return `
+  <div class="page">
+    ${backHTML()}
+    <div class="brand">Result · ${esc(resultContext(r))}</div>
+    <h1>Score</h1>
+    <div class="score">${r.score}<small>/${r.total}</small></div>
+    <p class="sub">${r.missed.length ? "Review the missed terms, then run it again." : "No misses. Every answer was correct."}</p>
+    ${r.missed.length ? `<ul class="result-list">${r.missed.map((t) => `<li><b>${esc(t.t)}</b><span>${esc(t.d)}</span></li>`).join("")}</ul>` : ""}
+    <div class="actions">
+      <button class="item" data-action="retry" data-default>Retry</button>
+      <button class="item" data-action="home">Home</button>
+    </div>
+    ${hintHTML(`<b>Enter</b> select · <b>Esc</b> back`)}
+  </div>`;
+}
+
+/* ---------------- cursor ---------------- */
+function actionable() {
+  return $$("#app [data-action]").filter((el) => !el.disabled);
+}
+function paintCursor(list) {
+  list.forEach((el, i) => el.classList.toggle("is-cursor", i === S.cursor));
+}
+function setCursor(i, focus) {
+  const list = actionable();
+  if (!list.length) { S.cursor = -1; return; }
+  S.cursor = ((i % list.length) + list.length) % list.length;
+  paintCursor(list);
+  const el = list[S.cursor];
+  if (focus && document.activeElement !== el) {
+    try { el.focus({ preventScroll: true }); } catch (e) {}
+  }
+  try { el.scrollIntoView({ block: "nearest" }); } catch (e) {}
+}
+function resetCursor() {
+  const list = actionable();
+  if (!list.length) { S.cursor = -1; return; }
+  let i = list.findIndex((el) => el.hasAttribute("data-default"));
+  if (i < 0) i = 0;
+  S.cursor = i;
+  paintCursor(list);
+  const el = list[i];
+  try { el.focus({ preventScroll: true }); } catch (e) {}
+  try { el.scrollIntoView({ block: "nearest" }); } catch (e) {}
+}
+function cursorTarget() {
+  const list = actionable();
+  if (!list.length) return null;
+  if (S.cursor < 0 || S.cursor >= list.length) {
+    resetCursor();
+    return actionable()[S.cursor] || null;
+  }
+  return list[S.cursor] || null;
+}
+
+/* ---------------- render ---------------- */
+function render() {
+  const app = $("#app");
+  if (S.view === "home") app.innerHTML = homeHTML();
+  else if (S.view === "weeks") app.innerHTML = weeksHTML();
+  else if (S.view === "settings") app.innerHTML = settingsHTML();
+  else if (S.view === "results") app.innerHTML = resultsHTML();
+  else {
+    let q = current();
+    if (!q && S.unlimited) { loadCycle(); q = current(); }
+    if (!q) {
+      if (S.style === "recall") finishRecall();
+      else finishMC();
+      return;
+    }
+    app.innerHTML = quizHTML(q);
+  }
+  resetCursor();
+}
+
+/* ---------------- events ---------------- */
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-action]");
+  if (!btn || btn.disabled) return;
+  const list = actionable();
+  const idx = list.indexOf(btn);
+  if (idx >= 0) { S.cursor = idx; paintCursor(list); }
+  const action = btn.dataset.action;
+  const value = btn.dataset.value;
+  if (action === "back") { back(); return; }
+  if (action === "weeks") { goWeeks(); return; }
+  if (action === "week") { startWeek(+value); return; }
+  if (action === "quick") { startQuick(); return; }
+  if (action === "unlimited") { startUnlimited(); return; }
+  if (action === "settings") { S.view = "settings"; render(); return; }
+  if (action === "style") {
+    store.style = value === "recall" ? "recall" : "mc";
+    saveStore();
+    S.style = store.style;
+    render();
+    return;
+  }
+  if (action === "choose") { choose(+value); return; }
+  if (action === "next") { nextQuestion(); return; }
+  if (action === "reveal") { revealRecall(); return; }
+  if (action === "again") { againRecall(); return; }
+  if (action === "done") { doneRecall(); return; }
+  if (action === "retry") { retry(); return; }
+  if (action === "home") { goHome(); return; }
+});
+
+document.addEventListener("pointermove", (e) => {
+  if (e.pointerType && e.pointerType !== "mouse") return;
+  const btn = e.target.closest("[data-action]");
+  if (!btn || btn.disabled) return;
+  const list = actionable();
+  const idx = list.indexOf(btn);
+  if (idx >= 0 && idx !== S.cursor) { S.cursor = idx; paintCursor(list); }
+});
+
+document.addEventListener("focusin", (e) => {
+  const btn = e.target.closest("[data-action]");
+  if (!btn) return;
+  const list = actionable();
+  const idx = list.indexOf(btn);
+  if (idx >= 0 && idx !== S.cursor) { S.cursor = idx; paintCursor(list); }
+});
+
+function handleKey(e) {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === "Escape") {
+    if (S.view !== "home") { e.preventDefault(); e.stopPropagation(); back(); }
+    return;
+  }
+  if (S.view === "quiz" && S.style === "mc" && !S.locked && /^[1-4]$/.test(e.key)) {
+    e.preventDefault(); e.stopPropagation();
+    choose(+e.key - 1);
+    return;
+  }
+  if (e.key === "ArrowUp" || e.key === "ArrowLeft" || e.key === "ArrowDown" || e.key === "ArrowRight") {
+    e.preventDefault(); e.stopPropagation();
+    const step = (e.key === "ArrowDown" || e.key === "ArrowRight") ? 1 : -1;
+    const list = actionable();
+    if (!list.length) return;
+    const start = S.cursor < 0 ? 0 : S.cursor;
+    setCursor(start + step, true);
+    return;
+  }
+  if (e.key === "Enter" || e.key === " ") {
+    const btn = cursorTarget();
+    if (!btn) return;
+    e.preventDefault(); e.stopPropagation();
+    btn.click();
+  }
+}
+
+window.addEventListener("keydown", handleKey, true);
+
+render();
+})();
+
+</script>
+</body>
+</html>
