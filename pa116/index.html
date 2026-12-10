@@ -318,6 +318,7 @@ const shuffle = (a) => {
 };
 const pad2 = (n) => String(n).padStart(2, "0");
 const weekOf = (n) => DATA.weeks.find((w) => w.n === n) || DATA.weeks[0];
+const weekTerms = (n) => DATA.terms.filter((t) => t.w === n);
 
 const KEY = "pa116.bare.v1";
 function loadStore() {
@@ -383,7 +384,10 @@ function startFinite(mode, pool, count, week) {
   S.view = "quiz";
   render();
 }
-function startWeek(n) { startFinite("week", DATA.terms.filter((t) => t.w === n), 10, n); }
+function startWeek(n) {
+  const pool = weekTerms(n);
+  startFinite("week", pool, pool.length, n);
+}
 function startQuick() { startFinite("quick", DATA.terms, 15, null); }
 
 function startUnlimited() {
@@ -568,7 +572,7 @@ function weeksHTML() {
     <h1>Choose a week</h1>
     <div class="menu">
       ${DATA.weeks.map((w, i) => `
-        <button class="item" data-action="week" data-value="${w.n}" ${i === 0 ? "data-default" : ""}>Week ${w.n} · ${esc(w.title)}</button>`).join("")}
+        <button class="item" data-action="week" data-value="${w.n}" ${i === 0 ? "data-default" : ""}>Week ${w.n} · ${esc(w.title)}<span class="muted"> · ${weekTerms(w.n).length} terms</span></button>`).join("")}
     </div>
     ${hintHTML(`<b>↑ ↓</b> move · <b>Enter</b> start · <b>Esc</b> back`)}
   </div>`;
